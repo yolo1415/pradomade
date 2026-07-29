@@ -4,6 +4,8 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
 
 permissions:
   contents: read
@@ -30,6 +32,14 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Fetch published Prado OS records
+        env:
+          PRADO_OS_BYPASS_TOKEN: ${{ secrets.PRADO_OS_BYPASS_TOKEN }}
+        run: |
+          curl --fail --silent --show-error \
+            --header "OAI-Sites-Authorization: Bearer ${PRADO_OS_BYPASS_TOKEN}" \
+            "https://yolandas-forge-os.ypradowork.chatgpt.site/api/public/items" \
+            --output public/prado-os-data.json
       - run: pnpm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
