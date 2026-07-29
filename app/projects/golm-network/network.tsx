@@ -93,3 +93,144 @@ export function GolmNetwork() {
     </section>
   );
 }
+
+type ProposedView = "all" | "launch" | "sustain" | "shared";
+
+const proposedDetails: Record<ProposedView, { title: string; copy: string }> = {
+  all: {
+    title: "One community, two journeys",
+    copy: "Visitors choose a path, move through shared resources when useful, and bring examples and lessons back to GoLM.",
+  },
+  launch: {
+    title: "Advocate for & Launch",
+    copy: "The current Roadmap, purchasing guidance, and launch policies become a sequence from purpose to opening.",
+  },
+  sustain: {
+    title: "Run, Grow & Sustain",
+    copy: "Programming, staffing, iteration, policy examples, and long-term operations become one continuing practice path.",
+  },
+  shared: {
+    title: "Shared intersections",
+    copy: "Tools, training, safety, and library examples support both journeys without duplicating content.",
+  },
+};
+
+export function ProposedGolmNetwork() {
+  const [view, setView] = useState<ProposedView>("all");
+  const detail = proposedDetails[view];
+
+  return (
+    <section className={`proposed-network view-${view}`} aria-label="Possible future GoLM wiki network">
+      <div className="proposed-controls" aria-label="Highlight part of the proposed wiki">
+        {([
+          ["all", "Whole web"],
+          ["launch", "Advocate & launch"],
+          ["sustain", "Run, grow & sustain"],
+          ["shared", "Shared intersections"],
+        ] as [ProposedView, string][]).map(([id, label]) => (
+          <button key={id} type="button" className={view === id ? "active" : ""} aria-pressed={view === id}
+            onClick={() => setView(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <svg className="proposed-svg" viewBox="0 0 970 750" role="img"
+        aria-label="A journey-based GoLM wiki web with two pathways, shared resources, and a return to GoLM">
+        <defs>
+          <marker id="return-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M0 0 L8 4 L0 8 Z" />
+          </marker>
+        </defs>
+        <g className="proposed-lines">
+          <path d="M485 92 V145" />
+          <path className="launch" d="M445 212 C365 235 290 260 220 300" />
+          <path className="sustain" d="M525 212 C605 235 680 260 750 300" />
+          <path className="launch" d="M220 365 L95 435 M220 365 L220 435 M220 365 L345 435" />
+          <path className="launch" d="M95 485 L90 570 M220 485 V570 M345 485 L350 570" />
+          <path className="sustain" d="M750 365 L625 435 M750 365 L750 435 M750 365 L875 435" />
+          <path className="sustain" d="M625 485 L620 570 M750 485 V570 M875 485 L880 570" />
+          <path className="shared" d="M345 460 C410 420 430 380 455 340 M625 460 C560 420 540 380 515 340" />
+          <path className="shared" d="M350 590 C420 555 440 510 455 470 M620 590 C550 555 530 510 515 470" />
+          <path className="launch return" d="M90 600 C145 675 305 690 430 660" />
+          <path className="sustain return" d="M880 600 C825 675 665 690 540 660" />
+          <path className="shared return" d="M485 510 V625" />
+          <path className="return-loop" d="M485 704 C925 720 930 50 555 55" markerEnd="url(#return-arrow)" />
+        </g>
+
+        <g className="proposed-node identity">
+          <circle cx="485" cy="58" r="48" />
+          <text x="485" y="54" textAnchor="middle">GoLM</text>
+          <text className="small" x="485" y="74" textAnchor="middle">Mission · Vision · Goals</text>
+        </g>
+        <g className="proposed-node question">
+          <rect x="315" y="145" width="340" height="70" rx="20" />
+          <text x="485" y="174" textAnchor="middle">Where are you in your</text>
+          <text x="485" y="197" textAnchor="middle">makerspace journey?</text>
+        </g>
+        <g className="proposed-node branch launch">
+          <rect x="80" y="300" width="280" height="65" rx="18" />
+          <text x="220" y="328" textAnchor="middle">Advocate for & Launch</text>
+          <text x="220" y="350" textAnchor="middle">a Makerspace</text>
+        </g>
+        <g className="proposed-node branch sustain">
+          <rect x="610" y="300" width="280" height="65" rx="18" />
+          <text x="750" y="328" textAnchor="middle">Run, Grow & Sustain</text>
+          <text x="750" y="350" textAnchor="middle">a Makerspace</text>
+        </g>
+
+        <g className="launch">
+          <ProposedNode x={95} y={460} lines={["Why &", "Who?"]} />
+          <ProposedNode x={220} y={460} lines={["Choose", "Focus"]} />
+          <ProposedNode x={345} y={460} lines={["Start", "Small"]} />
+          <ProposedNode x={90} y={595} lines={["Fund &", "Advocate"]} />
+          <ProposedNode x={220} y={595} lines={["Equipment", "Purchasing"]} />
+          <ProposedNode x={350} y={595} lines={["Launch", "Policies"]} />
+        </g>
+        <g className="sustain">
+          <ProposedNode x={625} y={460} lines={["Program", "Types"]} />
+          <ProposedNode x={750} y={460} lines={["Design &", "Facilitate"]} />
+          <ProposedNode x={875} y={460} lines={["Staffing", "Programs"]} />
+          <ProposedNode x={620} y={595} lines={["Iterate &", "Improve"]} />
+          <ProposedNode x={750} y={595} lines={["Full Policy", "Sets"]} />
+          <ProposedNode x={880} y={595} lines={["Keep It", "Running"]} />
+        </g>
+        <g className="shared">
+          <SharedNode y={315} label="Tools & Software" />
+          <SharedNode y={410} label="Training & Safety" />
+          <SharedNode y={505} label="Library Examples" />
+        </g>
+        <g className="proposed-node identity return-node">
+          <rect x="425" y="625" width="120" height="79" rx="22" />
+          <text x="485" y="658" textAnchor="middle">Share back</text>
+          <text x="485" y="681" textAnchor="middle">with GoLM</text>
+        </g>
+      </svg>
+
+      <div className="network-detail proposed-detail" aria-live="polite">
+        <span>Proposed view</span>
+        <strong>{detail.title}</strong>
+        <p>{detail.copy}</p>
+      </div>
+    </section>
+  );
+}
+
+function ProposedNode({ x, y, lines }: { x: number; y: number; lines: [string, string] }) {
+  return (
+    <g className="proposed-node page">
+      <circle cx={x} cy={y} r="34" />
+      <text x={x} y={y - 3} textAnchor="middle">{lines[0]}</text>
+      <text x={x} y={y + 15} textAnchor="middle">{lines[1]}</text>
+    </g>
+  );
+}
+
+function SharedNode({ y, label }: { y: number; label: string }) {
+  return (
+    <g className="proposed-node shared-node">
+      <rect x="420" y={y - 22} width="130" height="44" rx="22" />
+      <text x="485" y={y + 5} textAnchor="middle">{label}</text>
+    </g>
+  );
+}

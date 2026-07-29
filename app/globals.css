@@ -216,6 +216,28 @@ footer p { font-family: "DM Mono", monospace; font-size: .75rem; }
 }
 .network-intro > p:last-child { max-width: 700px; font-size: 1.1rem; line-height: 1.6; }
 .network-shell { padding-bottom: 110px; }
+.network-section-heading {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto 28px;
+  padding-top: 24px;
+}
+.network-section-heading h2 {
+  margin: 12px 0 16px;
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  line-height: .98;
+  letter-spacing: -.06em;
+  font-weight: 500;
+}
+.network-section-heading > p:last-child {
+  max-width: 720px;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.proposed-heading {
+  padding-top: 96px;
+  border-top: 1px solid var(--line);
+}
 .network-legend {
   display: flex;
   flex-wrap: wrap;
@@ -265,6 +287,73 @@ footer p { font-family: "DM Mono", monospace; font-size: .75rem; }
   font-family: "DM Mono", monospace; text-transform: uppercase; font-size: .68rem;
 }
 .network-detail p { margin: 0; line-height: 1.5; }
+.proposed-network {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-bottom: 110px;
+}
+.proposed-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.proposed-controls button {
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 9px 13px;
+  font: 500 .68rem "DM Mono", monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.proposed-controls button:hover,
+.proposed-controls button.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+.proposed-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: rgba(255,255,255,.28);
+  border: 1px solid var(--line);
+}
+.proposed-lines path {
+  fill: none;
+  stroke: rgba(23,23,20,.2);
+  stroke-width: 1.5;
+  transition: opacity .18s ease;
+}
+.proposed-lines .return { stroke-dasharray: 6 6; }
+.proposed-lines .return-loop { stroke: rgba(23,23,20,.45); stroke-dasharray: 6 6; }
+#return-arrow path { fill: var(--ink); }
+.proposed-node text {
+  font: 500 12px "DM Mono", monospace;
+  fill: var(--ink);
+}
+.proposed-node text.small { font-size: 9px; font-weight: 400; }
+.proposed-node.identity circle,
+.proposed-node.identity rect { fill: var(--ink); }
+.proposed-node.identity text { fill: var(--paper); }
+.proposed-node.question rect { fill: var(--orange); }
+.proposed-network .launch rect,
+.proposed-network .launch circle { fill: color-mix(in srgb, var(--acid) 65%, var(--paper)); }
+.proposed-network .sustain rect,
+.proposed-network .sustain circle { fill: color-mix(in srgb, var(--blue) 50%, var(--paper)); }
+.proposed-node.branch rect { stroke: var(--ink); stroke-width: 1; }
+.proposed-node.shared-node rect { fill: color-mix(in srgb, var(--violet) 42%, var(--paper)); }
+.proposed-network .launch,
+.proposed-network .sustain,
+.proposed-network .shared { transition: opacity .18s ease; }
+.proposed-network.view-launch .sustain,
+.proposed-network.view-launch .shared,
+.proposed-network.view-sustain .launch,
+.proposed-network.view-sustain .shared,
+.proposed-network.view-shared .launch,
+.proposed-network.view-shared .sustain { opacity: .12; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -279,7 +368,8 @@ footer p { font-family: "DM Mono", monospace; font-size: .75rem; }
   footer { align-items: flex-start; flex-direction: column; justify-content: center; }
 }
 @media (max-width: 460px) {
-  .site-nav, .hero, .projects, footer, .network-intro, .network-shell { width: min(100% - 24px, 1180px); }
+  .site-nav, .hero, .projects, footer, .network-intro, .network-shell,
+  .network-section-heading, .proposed-network { width: min(100% - 24px, 1180px); }
   .hero h1 { font-size: 3.15rem; }
   .mini-web { transform: scale(.78); }
   .project-visual { min-height: 360px; }
