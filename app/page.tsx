@@ -23,7 +23,7 @@ export default function Home() {
 
       <section className="projects" id="projects">
         <div className="section-heading">
-          <p className="eyebrow">Project 001</p>
+          <p className="eyebrow">Projects 001–002</p>
           <h2>Current work</h2>
         </div>
         <article className="project-card">
@@ -42,6 +42,25 @@ export default function Home() {
             </p>
             <Link className="text-link" href="/projects/golm-network/">
               Open the network <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </article>
+        <article className="project-card project-card-prado-os">
+          <div className="project-visual os-visual" aria-hidden="true">
+            <div className="os-glyph">
+              <strong>P</strong>
+              <span>OS</span>
+            </div>
+          </div>
+          <div className="project-copy">
+            <p className="project-type">Public makerspace collection</p>
+            <h3>Prado OS</h3>
+            <p>
+              A public window into selected programs, projects, equipment, and
+              community wins—published from a private working dashboard.
+            </p>
+            <Link className="text-link" href="/projects/prado-os/">
+              Explore Prado OS <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </article>
