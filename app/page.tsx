@@ -9,7 +9,7 @@ export default function Home() {
         <Link className="wordmark" href="/">Prado<span>made</span></Link>
         <nav className="home-nav" aria-label="Homepage">
           <Link className="nav-link" href="/programs/">Programs</Link>
-          <a className="nav-link" href="#custom-orders">Custom orders</a>
+          <Link className="nav-link" href="/custom-orders/">Custom orders</Link>
           <a className="nav-link" href="#projects">Projects</a>
         </nav>
       </header>
@@ -22,7 +22,7 @@ export default function Home() {
         </p>
         <div className="hero-actions">
           <Link className="primary-link" href="/programs/">Explore programs</Link>
-          <a className="primary-link secondary-link" href="#custom-orders">See custom orders</a>
+          <Link className="primary-link secondary-link" href="/custom-orders/">See custom orders</Link>
         </div>
         <div className="orbit-mark" aria-hidden="true">
           <i></i><i></i><i></i><i></i><i></i><i></i>
@@ -50,7 +50,7 @@ export default function Home() {
             <div><dt>Gifts &amp; keepsakes</dt><dd>Share an idea for a birthday, thank-you gift, or special occasion.</dd></div>
             <div><dt>Something else in mind?</dt><dd>Tell me what you’d like made, how many you need, and when you need them.</dd></div>
           </dl>
-          <a className="primary-link" href="#custom-inquiry">Ask about a custom order</a>
+          <Link className="primary-link" href="/custom-orders/">Explore custom orders</Link>
         </section>
       </div>
 

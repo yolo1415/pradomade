@@ -16,7 +16,7 @@ export default function ProgramsPage() {
         <Link className="wordmark" href="/">Prado<span>made</span></Link>
         <nav className="home-nav" aria-label="Site">
           <Link className="nav-link" href="/">Home</Link>
-          <Link className="nav-link" href="/#custom-orders">Custom orders</Link>
+          <Link className="nav-link" href="/custom-orders/">Custom orders</Link>
         </nav>
       </header>
 
