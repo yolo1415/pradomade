@@ -69,6 +69,12 @@ export const programs = [
     description: "Explore tortilla-making traditions in Mexico and Guatemala. Watch a demonstration of how to make masa (corn dough) from masa harina, and discover recipes for tortillas and other dishes you can make with it. Take home Maseca masa harina and recipes to try at home.",
   },
   {
+    id: "barriletes-de-guatemala",
+    name: "Barriletes de Guatemala",
+    price: "Inquire for pricing",
+    description: "Discover Guatemala’s colorful kite-making tradition and learn what these kites mean to the communities that make them. Then design and make your own kite to take home.",
+  },
+  {
     id: "painting",
     photo: { src: "/program-photos/painting.webp", alt: "Canvas on a small easel with a painted fox, flowers, and an orange crescent moon" },
     name: "Painting Workshop",
