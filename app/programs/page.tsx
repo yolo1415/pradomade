@@ -25,7 +25,7 @@ export default function ProgramsPage() {
           <h1 id="catalog-title">Available programs</h1>
         </div>
         <p className="catalog-intro">
-          Cultural workshops pair a presentation with a hands-on activity, with a presentation-only option for Embroidery of Mexico.
+          Cultural workshops pair a presentation with a hands-on activity. Embroidery of Mexico is a presentation.
           I provide all materials for hands-on programs and can adapt activities for children, teens, adults, families, and mixed-age groups.
         </p>
         <p className="program-minimum">Minimum booking: 15 seats.</p>

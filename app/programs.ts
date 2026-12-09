@@ -43,8 +43,8 @@ export const programs = [
   {
     id: "embroidery",
     name: "Embroidery of Mexico",
-    price: "$200 for the presentation or $18 per person with a kit",
-    description: "Explore 16 regional embroidery traditions from across Mexico. Book the presentation on its own or pair it with a beginner-friendly embroidery activity or a take-home kit.",
+    price: "$200 for the presentation",
+    description: "This presentation explores 16 regional embroidery traditions from across Mexico.",
   },
   {
     id: "tin-heart",
