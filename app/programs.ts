@@ -14,6 +14,7 @@ export const programs = [
   },
   {
     id: "talavera",
+    photo: { src: "/program-photos/talavera.webp", alt: "Blue-and-white Talavera-inspired flowerpot with painted floral and geometric motifs" },
     name: "Talavera Painting",
     price: "$25 per person",
     description: "Explore the Spanish and Mexican influences on Talavera pottery, then paint a Talavera-inspired design on a terracotta pot or another ceramic item.",
