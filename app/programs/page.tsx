@@ -35,13 +35,18 @@ export default function ProgramsPage() {
           {programs.map((program) => (
             <li className="program-card" key={program.id}>
               {program.photo && (
-                <Image
-                  className={program.photo.width ? "program-photo program-photo-original-ratio" : "program-photo"}
-                  src={program.photo.src}
-                  alt={program.photo.alt}
-                  width={program.photo.width ?? 800}
-                  height={program.photo.height ?? 800}
-                />
+                <div className={program.additionalPhoto ? "program-images program-images-pair" : "program-images"}>
+                  {[program.photo, program.additionalPhoto].flatMap((photo) => photo ? [
+                    <Image
+                      key={photo.src}
+                      className={photo.width ? "program-photo program-photo-original-ratio" : "program-photo"}
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={photo.width ?? 800}
+                      height={photo.height ?? 800}
+                    />
+                  ] : [])}
+                </div>
               )}
               <h3>{program.name}</h3>
               <p className="program-price">{program.price}</p>
