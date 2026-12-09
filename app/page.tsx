@@ -84,6 +84,18 @@ export default function Home() {
               <span>Muñeca María Workshop</span>
             </figcaption>
           </figure>
+          <figure>
+            <Image
+              src="/library-workshops/indian-trails.webp"
+              alt="Participants watch a tortilla-making presentation at Indian Trails Public Library, with mixing bowls ready at their tables."
+              width={1140}
+              height={855}
+            />
+            <figcaption>
+              <strong>Indian Trails Public Library</strong>
+              <span>Tortilla Making Program</span>
+            </figcaption>
+          </figure>
         </div>
         <Link className="primary-link" href="/programs/">View available programs</Link>
       </section>

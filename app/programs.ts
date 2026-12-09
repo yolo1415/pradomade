@@ -64,6 +64,7 @@ export const programs = [
   },
   {
     id: "tortilla-making",
+    photo: { src: "/library-workshops/indian-trails.webp", alt: "Participants watch a tortilla-making presentation at Indian Trails Public Library, with mixing bowls ready at their tables.", width: 1140, height: 855 },
     name: "Tortilla Making Program",
     price: "$18 per person",
     description: "Explore tortilla-making traditions in Mexico and Guatemala. Watch a demonstration of how to make masa (corn dough) from masa harina, and discover recipes for tortillas and other dishes you can make with it. Take home Maseca masa harina and recipes to try at home.",
