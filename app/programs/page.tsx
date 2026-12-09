@@ -29,7 +29,7 @@ export default function ProgramsPage() {
           I provide all materials for hands-on programs and can adapt activities for children, teens, adults, families, and mixed-age groups.
         </p>
         <p className="program-minimum">Minimum booking: 15 seats.</p>
-        <p>For locations more than 25 miles from Waukegan, a $50 travel fee applies for each additional 20 miles beyond that distance.</p>
+        <p>Travel is included up to 25 miles from Waukegan. The travel fee is $50 for 26–45 miles, $100 for 46–65 miles, and increases by $50 for every additional 20-mile range.</p>
         <ul className="program-grid">
           {programs.map((program) => (
             <li className="program-card" key={program.id}>
