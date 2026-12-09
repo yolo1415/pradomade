@@ -33,7 +33,13 @@ export default function ProgramsPage() {
           {programs.map((program) => (
             <li className="program-card" key={program.id}>
               {program.photo && (
-                <Image className="program-photo" src={program.photo.src} alt={program.photo.alt} width={800} height={800} />
+                <Image
+                  className={program.photo.width ? "program-photo program-photo-original-ratio" : "program-photo"}
+                  src={program.photo.src}
+                  alt={program.photo.alt}
+                  width={program.photo.width ?? 800}
+                  height={program.photo.height ?? 800}
+                />
               )}
               <h3>{program.name}</h3>
               <p className="program-price">{program.price}</p>

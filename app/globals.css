@@ -699,3 +699,5 @@ footer p { font-family: "DM Mono", monospace; font-size: .75rem; }
 @media (max-width: 460px) {
   .library-workshops { width: calc(100% - 24px); }
 }
+
+.program-photo-original-ratio { aspect-ratio: auto; }

@@ -1,6 +1,7 @@
 export const programs = [
   {
     id: "papel-picado",
+    photo: { src: "/program-photos/papel-picado.webp", alt: "Papel Picado: Mexican Paper Art by Yolanda Prado, with colorful cut-paper banners on a turquoise background", width: 1100, height: 621 },
     name: "Papel Picado",
     price: "$18 per person",
     description: "Learn about the history of papel picado and its role in Mexican celebrations. Explore traditional and modern designs, then try several techniques to make your own papel picado to take home.",
@@ -42,6 +43,7 @@ export const programs = [
   },
   {
     id: "embroidery",
+    photo: { src: "/program-photos/embroidery-of-mexico.webp", alt: "Embroidery of Mexico by Yolanda Prado, illustrated with stitchers, embroidery hoops, and marigolds", width: 1100, height: 621 },
     name: "Embroidery of Mexico",
     price: "$200 for the presentation",
     description: "This presentation explores 16 regional embroidery traditions from across Mexico.",
