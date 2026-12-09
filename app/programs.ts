@@ -71,7 +71,7 @@ export const programs = [
   {
     id: "barriletes-de-guatemala",
     name: "Barriletes de Guatemala",
-    price: "Inquire for pricing",
+    price: "$25 per person",
     description: "Discover Guatemala’s colorful kite-making tradition and learn what these kites mean to the communities that make them. Then design and make your own kite to take home.",
   },
   {
