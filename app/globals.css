@@ -656,3 +656,12 @@ footer p { font-family: "DM Mono", monospace; font-size: .75rem; }
 @media (max-width: 460px) {
   .program-catalog { width: calc(100% - 24px); }
 }
+
+.program-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 18px;
+}

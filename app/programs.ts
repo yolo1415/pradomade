@@ -7,6 +7,7 @@ export const programs = [
   },
   {
     id: "alebrije",
+    photo: { src: "/program-photos/alebrije.webp", alt: "Colorful painted alebrije with wings, antennae, and a green spotted tail" },
     name: "Alebrije Painting Workshop",
     price: "$18 per person",
     description: "Discover how alebrijes became one of Mexico’s most recognizable folk art traditions. Learn about the symbolism behind these imaginative creatures as you paint your own colorful alebrije.",
@@ -31,6 +32,7 @@ export const programs = [
   },
   {
     id: "lele-doll",
+    photo: { src: "/program-photos/lele-doll.webp", alt: "Handmade Lele doll with black yarn hair and a colorful floral dress" },
     name: "Muñeca María (Lele Doll) Workshop",
     price: "$25 per person",
     description: "Discover the history and cultural significance of the traditional Otomí doll. Assemble and decorate your own Lele doll while learning about its origins and symbolism.",
@@ -43,6 +45,7 @@ export const programs = [
   },
   {
     id: "tin-heart",
+    photo: { src: "/program-photos/tin-heart.webp", alt: "Two brightly colored embossed tin hearts held side by side" },
     name: "Mexican Tin Heart Workshop",
     price: "$18 per person",
     description: "Learn about Mexican embossed tin art and create a decorative tin heart inspired by folk art from across Mexico.",
@@ -55,6 +58,7 @@ export const programs = [
   },
   {
     id: "painting",
+    photo: { src: "/program-photos/painting.webp", alt: "Canvas on a small easel with a painted fox, flowers, and an orange crescent moon" },
     name: "Painting Workshop",
     price: "$18 per person",
     description: "Choose a design or theme for your group. I’ll prepare an outlined artwork for each participant to paint.",

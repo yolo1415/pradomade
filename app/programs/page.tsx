@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import InquiryForm from "../inquiry-form";
 import { programs } from "../programs";
 
@@ -31,6 +32,9 @@ export default function ProgramsPage() {
         <ul className="program-grid">
           {programs.map((program) => (
             <li className="program-card" key={program.id}>
+              {program.photo && (
+                <Image className="program-photo" src={program.photo.src} alt={program.photo.alt} width={800} height={800} />
+              )}
               <h3>{program.name}</h3>
               <p className="program-price">{program.price}</p>
               <p>{program.description}</p>
