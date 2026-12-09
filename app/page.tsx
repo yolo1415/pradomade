@@ -37,6 +37,7 @@ export default function Home() {
             <div><dt>Organizations</dt><dd>Explore a creative activity for your team, club, or community group.</dd></div>
             <div><dt>Private events</dt><dd>Bring a making activity to a birthday, celebration, or get-together.</dd></div>
           </dl>
+          <p className="program-language"><strong>Classes available in English or Spanish</strong></p>
           <p className="program-minimum">Minimum booking: 15 seats.</p>
           <p>Travel is included up to 25 miles from Waukegan. The travel fee is $50 for 26–45 miles, $100 for 46–65 miles, and increases by $50 for every additional 20-mile range.</p>
           <Link className="primary-link" href="/programs/">View available programs</Link>

@@ -28,6 +28,7 @@ export default function ProgramsPage() {
           Cultural workshops pair a presentation with a hands-on activity. Embroidery of Mexico is a presentation.
           I provide all materials for hands-on programs and can adapt activities for children, teens, adults, families, and mixed-age groups.
         </p>
+        <p className="program-language"><strong>Classes available in English or Spanish</strong></p>
         <p className="program-minimum">Minimum booking: 15 seats.</p>
         <p>Travel is included up to 25 miles from Waukegan. The travel fee is $50 for 26–45 miles, $100 for 46–65 miles, and increases by $50 for every additional 20-mile range.</p>
         <ul className="program-grid">
