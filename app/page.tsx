@@ -1,29 +1,60 @@
 import Link from "next/link";
+import InquiryForm from "./inquiry-form";
 
 export default function Home() {
   return (
     <main>
       <header className="site-nav">
         <Link className="wordmark" href="/">Prado<span>made</span></Link>
-        <a className="nav-link" href="#projects">Projects</a>
+        <nav className="home-nav" aria-label="Homepage">
+          <a className="nav-link" href="#programs">Programs</a>
+          <a className="nav-link" href="#custom-orders">Custom orders</a>
+          <a className="nav-link" href="#projects">Projects</a>
+        </nav>
       </header>
 
-      <section className="hero">
-        <p className="eyebrow">A home for useful experiments</p>
-        <h1>Ideas become clearer<br />when you can explore them.</h1>
+      <section className="hero home-hero">
+        <h1>Creative programs &amp; personalized gifts</h1>
         <p className="hero-copy">
-          Pradomade is a growing collection of visual maps, small tools, and
-          practical projects built to make complicated things easier to see.
+          Bring a creative activity to your group or get in touch about a custom piece
+          for someone special.
         </p>
-        <a className="primary-link" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a>
+        <div className="hero-actions">
+          <a className="primary-link" href="#programs">Explore programs</a>
+          <a className="primary-link secondary-link" href="#custom-orders">See custom orders</a>
+        </div>
         <div className="orbit-mark" aria-hidden="true">
           <i></i><i></i><i></i><i></i><i></i><i></i>
         </div>
       </section>
 
+      <div className="home-services">
+        <section className="service-panel" id="programs" aria-labelledby="programs-title">
+          <h2 id="programs-title">Programs for groups</h2>
+          <dl>
+            <div><dt>Libraries</dt><dd>Plan a hands-on program for your patrons, with their ages and interests in mind.</dd></div>
+            <div><dt>Organizations</dt><dd>Explore a creative activity for your team, club, or community group.</dd></div>
+            <div><dt>Private events</dt><dd>Bring a making activity to a birthday, celebration, or get-together.</dd></div>
+          </dl>
+          <p className="program-minimum">Minimum booking: 15 seats.</p>
+          <a className="primary-link" href="#program-inquiry">Ask about a program</a>
+        </section>
+
+        <section className="service-panel service-panel-custom" id="custom-orders" aria-labelledby="custom-orders-title">
+          <h2 id="custom-orders-title">Custom orders</h2>
+          <dl>
+            <div><dt>Personalized ornaments</dt><dd>Mark a holiday or milestone with a name, date, or short message.</dd></div>
+            <div><dt>Gifts &amp; keepsakes</dt><dd>Share an idea for a birthday, thank-you gift, or special occasion.</dd></div>
+            <div><dt>Something else in mind?</dt><dd>Tell me what you’d like made, how many you need, and when you need them.</dd></div>
+          </dl>
+          <a className="primary-link" href="#custom-inquiry">Ask about a custom order</a>
+        </section>
+      </div>
+
+      <InquiryForm />
+
       <section className="projects" id="projects">
         <div className="section-heading">
-          <p className="eyebrow">Projects 001–002</p>
           <h2>Current work</h2>
         </div>
         <article className="project-card">

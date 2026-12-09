@@ -7,10 +7,10 @@ export const metadata: Metadata = {
     default: "Pradomade",
     template: "%s · Pradomade",
   },
-  description: "Useful experiments, visual maps, and tools made by Prado.",
+  description: "Creative programs for libraries, organizations, and private events, plus personalized ornaments and gifts by Prado.",
   openGraph: {
     title: "Pradomade",
-    description: "Useful experiments, visual maps, and tools made by Prado.",
+    description: "Creative programs for libraries, organizations, and private events, plus personalized ornaments and gifts by Prado.",
     url: "https://pradomade.com",
     siteName: "Pradomade",
     type: "website",
