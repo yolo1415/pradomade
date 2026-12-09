@@ -5,7 +5,7 @@ import { programs } from "./programs";
 
 const inquiryTypes = {
   program: { title: "Program inquiry", hint: "Include your audience, location, and any dates you have in mind." },
-  custom: { title: "Custom order inquiry", hint: "Include the item, personalization, quantity, and when you need it." },
+  custom: { title: "Custom order inquiry", hint: "Tell me what you’d like made or designed, when you need it, and any quantity, size, or file format details." },
 };
 const email = "hola@pradomade.com";
 

@@ -17,8 +17,7 @@ export default function Home() {
       <section className="hero home-hero">
         <h1>Creative programs &amp; personalized gifts</h1>
         <p className="hero-copy">
-          Bring a creative activity to your group or get in touch about a custom piece
-          for someone special.
+          Bring a creative activity to your group, request a personalized piece, or get in touch about a design project.
         </p>
         <div className="hero-actions">
           <Link className="primary-link" href="/programs/">Explore programs</Link>
@@ -48,7 +47,7 @@ export default function Home() {
           <dl>
             <div><dt>Personalized ornaments</dt><dd>Mark a holiday or milestone with a name, date, or short message.</dd></div>
             <div><dt>Gifts &amp; keepsakes</dt><dd>Share an idea for a birthday, thank-you gift, or special occasion.</dd></div>
-            <div><dt>Something else in mind?</dt><dd>Tell me what you’d like made, how many you need, and when you need them.</dd></div>
+            <div><dt>Graphic design &amp; digital files</dt><dd>Request a logo, marketing materials, or a design file for 3D printing or cutting machines.</dd></div>
           </dl>
           <Link className="primary-link" href="/custom-orders/">Explore custom orders</Link>
         </section>

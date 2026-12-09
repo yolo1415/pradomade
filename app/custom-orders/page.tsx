@@ -1,26 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { gallery } from "./gallery";
 import InquiryForm from "../inquiry-form";
 
 export const metadata: Metadata = {
   title: "Custom Orders",
-  description: "Explore personalized ornaments, gifts, and keepsakes from Pradomade and ask about a custom order.",
+  description: "Browse custom gifts, apparel, and logo designs by Pradomade. Request marketing materials, graphic design, or machine-ready files.",
 };
-
-const categories = [
-  {
-    title: "Personalized ornaments",
-    description: "Add a name, date, or short message to an ornament for a holiday, milestone, or memory.",
-  },
-  {
-    title: "Gifts & keepsakes",
-    description: "Share your idea for a personalized birthday gift, thank-you gift, or keepsake for a special occasion.",
-  },
-  {
-    title: "Something else in mind?",
-    description: "Tell me what you’d like made, how many you need, and when you need them.",
-  },
-];
 
 export default function CustomOrdersPage() {
   return (
@@ -37,16 +24,50 @@ export default function CustomOrdersPage() {
         <div className="section-heading">
           <h1 id="custom-gallery-title">Custom Order Gallery</h1>
         </div>
-        <p className="catalog-intro">Explore ideas for personalized pieces and get in touch about your own.</p>
-        <ul className="program-grid">
-          {categories.map(({ title, description }) => (
-            <li className="program-card" key={title}>
-              <h2 className="custom-category-title">{title}</h2>
-              <p>{description}</p>
+        <p className="catalog-intro">
+          Browse personalized pieces and logos I’ve designed. Get in touch about a custom order or a design project.
+        </p>
+        <a className="primary-link" href="#custom-inquiry">Ask about a project</a>
+        <nav className="custom-gallery-nav" aria-label="Gallery categories">
+          {gallery.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}
+          <a href="#design-services">Design services</a>
+        </nav>
+
+        {gallery.map(({ id, title, items }) => (
+          <section className="custom-gallery-group" key={id} id={id} aria-labelledby={`${id}-title`}>
+            <h2 id={`${id}-title`}>{title}</h2>
+            <ul className="custom-gallery-grid">
+              {items.map((item) => (
+                <li key={item.src}>
+                  <figure>
+                    <a href={item.src} aria-label={`View larger image of ${item.title}`}>
+                      <Image src={item.src} alt={item.alt} width={item.width} height={item.height} />
+                    </a>
+                    <figcaption>{item.title}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        <section className="custom-gallery-group" id="design-services" aria-labelledby="design-services-title">
+          <h2 id="design-services-title">Design services</h2>
+          <ul className="program-grid">
+            <li className="program-card">
+              <h3>Logos &amp; graphic design</h3>
+              <p>Request a logo or custom artwork for your business, organization, or event.</p>
             </li>
-          ))}
-        </ul>
-        <a className="primary-link" href="#custom-inquiry">Ask about a custom order</a>
+            <li className="program-card">
+              <h3>Marketing materials</h3>
+              <p>Get design help with flyers, event graphics, and other promotional materials.</p>
+            </li>
+            <li className="program-card">
+              <h3>Machine-ready files</h3>
+              <p>Request a design file prepared for 3D printing, laser cutting, or craft cutting machines. Include the machine or file format you need.</p>
+            </li>
+          </ul>
+        </section>
       </section>
 
       <InquiryForm type="custom" />
