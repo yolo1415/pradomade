@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useEffect, useState } from "react";
+import { programs } from "./programs";
 
 const inquiryTypes = {
   program: { title: "Program inquiry", hint: "Include your audience, location, and any dates you have in mind." },
@@ -10,12 +11,18 @@ const email = "hola@pradomade.com";
 
 export default function InquiryForm() {
   const [type, setType] = useState<keyof typeof inquiryTypes>("program");
+  const [programId, setProgramId] = useState("");
   const [draftOpened, setDraftOpened] = useState(false);
 
   useEffect(() => {
     function selectInquiryFromLink() {
-      if (window.location.hash === "#custom-inquiry") setType("custom");
-      if (window.location.hash === "#program-inquiry") setType("program");
+      const hash = window.location.hash;
+      if (hash === "#custom-inquiry") setType("custom");
+      const program = programs.find(({ id }) => hash === `#inquiry-${id}`);
+      if (program) {
+        setType("program");
+        setProgramId(program.id);
+      }
       setDraftOpened(false);
     }
     selectInquiryFromLink();
@@ -29,16 +36,18 @@ export default function InquiryForm() {
     const name = String(data.get("name")).trim();
     const details = String(data.get("details")).trim();
     const groupSize = data.get("group-size");
+    const program = type === "program" ? programs.find(({ id }) => id === programId) : undefined;
     const header = [`Name: ${name}`];
+    if (program) header.push(`Program: ${program.name}`);
     if (groupSize !== null) header.push(`Seats: ${groupSize}`);
     const body = [...header, "", details].join("\r\n");
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(inquiryTypes[type].title)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(program ? `${inquiryTypes[type].title} — ${program.name}` : inquiryTypes[type].title)}&body=${encodeURIComponent(body)}`;
     setDraftOpened(true);
   }
 
   return (
     <section className="home-inquiry" aria-labelledby="inquiry-title">
-      <span id="program-inquiry" className="inquiry-anchor" />
+      {programs.map(({ id }) => <span key={id} id={`inquiry-${id}`} className="inquiry-anchor" />)}
       <span id="custom-inquiry" className="inquiry-anchor" />
       <div className="inquiry-layout">
         <div>
@@ -58,10 +67,19 @@ export default function InquiryForm() {
             <input name="name" autoComplete="name" required maxLength={100} />
           </label>
           {type === "program" && (
-            <label>
-              Number of seats (minimum 15)
-              <input name="group-size" type="number" min={15} step={1} required />
-            </label>
+            <>
+              <label>
+                Program
+                <select value={programId} onChange={(event) => setProgramId(event.target.value)}>
+                  <option value="">Help me choose a program</option>
+                  {programs.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+                </select>
+              </label>
+              <label>
+                Number of seats (minimum 15)
+                <input name="group-size" type="number" min={15} step={1} required />
+              </label>
+            </>
           )}
           <label>
             Tell me about your request

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import InquiryForm from "./inquiry-form";
+import { programs } from "./programs";
 
 export default function Home() {
   return (
@@ -37,7 +38,7 @@ export default function Home() {
             <div><dt>Private events</dt><dd>Bring a making activity to a birthday, celebration, or get-together.</dd></div>
           </dl>
           <p className="program-minimum">Minimum booking: 15 seats.</p>
-          <a className="primary-link" href="#program-inquiry">Ask about a program</a>
+          <a className="primary-link" href="#program-catalog">View available programs</a>
         </section>
 
         <section className="service-panel service-panel-custom" id="custom-orders" aria-labelledby="custom-orders-title">
@@ -50,6 +51,28 @@ export default function Home() {
           <a className="primary-link" href="#custom-inquiry">Ask about a custom order</a>
         </section>
       </div>
+
+      <section className="program-catalog" id="program-catalog" aria-labelledby="catalog-title">
+        <div className="section-heading">
+          <h2 id="catalog-title">Available programs</h2>
+        </div>
+        <p className="catalog-intro">
+          Cultural workshops pair a presentation with a hands-on activity, with a presentation-only option for Embroidery of Mexico.
+          I provide all materials for hands-on programs and can adapt activities for children, teens, adults, families, and mixed-age groups.
+        </p>
+        <p className="program-minimum">Minimum booking: 15 seats.</p>
+        <ul className="program-grid">
+          {programs.map((program) => (
+            <li className="program-card" key={program.id}>
+              <h3>{program.name}</h3>
+              <p className="program-price">{program.price}</p>
+              <p>{program.description}</p>
+              {program.equipment && <p>{program.equipment}</p>}
+              <a className="text-link" href={`#inquiry-${program.id}`} aria-label={`Ask about ${program.name}`}>Inquire</a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <InquiryForm />
 
