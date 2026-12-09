@@ -665,3 +665,37 @@ footer p { font-family: "DM Mono", monospace; font-size: .75rem; }
   object-fit: cover;
   margin-bottom: 18px;
 }
+
+.library-workshops {
+  width: min(1180px, calc(100% - 40px));
+  margin: clamp(45px, 7vw, 85px) auto clamp(36px, 6vw, 65px);
+}
+.library-workshops .section-heading { margin-bottom: 22px; }
+.library-workshop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.library-workshop-grid figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: #fffdf6;
+}
+.library-workshop-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.library-workshop-grid .library-workshop-fremont { object-position: center 72%; }
+.library-workshop-grid figcaption { display: grid; gap: 4px; padding: 16px 20px; }
+.library-workshops .primary-link { font-size: .875rem; }
+
+@media (max-width: 650px) {
+  .library-workshop-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  .library-workshops { width: calc(100% - 24px); }
+}

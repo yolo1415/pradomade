@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import InquiryForm from "./inquiry-form";
 
 export default function Home() {
@@ -50,6 +51,40 @@ export default function Home() {
           <a className="primary-link" href="#custom-inquiry">Ask about a custom order</a>
         </section>
       </div>
+
+      <section className="library-workshops" aria-labelledby="library-workshops-title">
+        <div className="section-heading">
+          <h2 id="library-workshops-title">Workshops at local libraries</h2>
+        </div>
+        <div className="library-workshop-grid">
+          <figure>
+            <Image
+              src="/library-workshops/algonquin.webp"
+              alt="Participants watch a presentation about the Sacred Heart before making Mexican tin hearts."
+              width={1140}
+              height={855}
+            />
+            <figcaption>
+              <strong>Algonquin Area Public Library</strong>
+              <span>Mexican Tin Heart Workshop</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <Image
+              className="library-workshop-fremont"
+              src="/library-workshops/fremont.webp"
+              alt="A workshop instructor demonstrates how to dress a handmade doll in floral fabric."
+              width={1140}
+              height={1140}
+            />
+            <figcaption>
+              <strong>Fremont Public Library</strong>
+              <span>Muñeca María Workshop</span>
+            </figcaption>
+          </figure>
+        </div>
+        <Link className="primary-link" href="/programs/">View available programs</Link>
+      </section>
 
       <InquiryForm type="custom" />
 
