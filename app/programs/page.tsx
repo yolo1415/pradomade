@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import InquiryForm from "../inquiry-form";
+import { programs } from "../programs";
+
+export const metadata: Metadata = {
+  title: "Programs",
+  description: "Browse Pradomade’s creative workshops and events for libraries, organizations, and private groups.",
+};
+
+export default function ProgramsPage() {
+  return (
+    <main>
+      <header className="site-nav">
+        <Link className="wordmark" href="/">Prado<span>made</span></Link>
+        <nav className="home-nav" aria-label="Site">
+          <Link className="nav-link" href="/">Home</Link>
+          <Link className="nav-link" href="/#custom-orders">Custom orders</Link>
+        </nav>
+      </header>
+
+      <section className="program-catalog" id="program-catalog" aria-labelledby="catalog-title">
+        <div className="section-heading">
+          <h1 id="catalog-title">Available programs</h1>
+        </div>
+        <p className="catalog-intro">
+          Cultural workshops pair a presentation with a hands-on activity, with a presentation-only option for Embroidery of Mexico.
+          I provide all materials for hands-on programs and can adapt activities for children, teens, adults, families, and mixed-age groups.
+        </p>
+        <p className="program-minimum">Minimum booking: 15 seats.</p>
+        <ul className="program-grid">
+          {programs.map((program) => (
+            <li className="program-card" key={program.id}>
+              <h3>{program.name}</h3>
+              <p className="program-price">{program.price}</p>
+              <p>{program.description}</p>
+              {program.equipment && <p>{program.equipment}</p>}
+              <a className="text-link" href={`#inquiry-${program.id}`} aria-label={`Ask about ${program.name}`}>Inquire</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <InquiryForm type="program" />
+
+      <footer>
+        <Link className="wordmark" href="/">Prado<span>made</span></Link>
+        <p>Made with curiosity. Updated as projects grow.</p>
+      </footer>
+    </main>
+  );
+}

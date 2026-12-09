@@ -9,26 +9,23 @@ const inquiryTypes = {
 };
 const email = "hola@pradomade.com";
 
-export default function InquiryForm() {
-  const [type, setType] = useState<keyof typeof inquiryTypes>("program");
+export default function InquiryForm({ type }: { type: keyof typeof inquiryTypes }) {
   const [programId, setProgramId] = useState("");
   const [draftOpened, setDraftOpened] = useState(false);
 
   useEffect(() => {
+    if (type !== "program") return;
+
     function selectInquiryFromLink() {
       const hash = window.location.hash;
-      if (hash === "#custom-inquiry") setType("custom");
       const program = programs.find(({ id }) => hash === `#inquiry-${id}`);
-      if (program) {
-        setType("program");
-        setProgramId(program.id);
-      }
+      if (program) setProgramId(program.id);
       setDraftOpened(false);
     }
     selectInquiryFromLink();
     window.addEventListener("hashchange", selectInquiryFromLink);
     return () => window.removeEventListener("hashchange", selectInquiryFromLink);
-  }, []);
+  }, [type]);
 
   function openDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,21 +44,15 @@ export default function InquiryForm() {
 
   return (
     <section className="home-inquiry" aria-labelledby="inquiry-title">
-      {programs.map(({ id }) => <span key={id} id={`inquiry-${id}`} className="inquiry-anchor" />)}
-      <span id="custom-inquiry" className="inquiry-anchor" />
+      {type === "program"
+        ? programs.map(({ id }) => <span key={id} id={`inquiry-${id}`} className="inquiry-anchor" />)
+        : <span id="custom-inquiry" className="inquiry-anchor" />}
       <div className="inquiry-layout">
         <div>
           <h2 id="inquiry-title">Tell me what you have in mind</h2>
           <p>Start an email with the details below, or write to <a href={`mailto:${email}`}>{email}</a>.</p>
         </div>
         <form className="inquiry-form" onSubmit={openDraft} onChange={() => setDraftOpened(false)}>
-          <label>
-            What are you interested in?
-            <select value={type} onChange={(event) => setType(event.target.value as keyof typeof inquiryTypes)}>
-              <option value="program">Booking a program</option>
-              <option value="custom">Requesting a custom order</option>
-            </select>
-          </label>
           <label>
             Your name
             <input name="name" autoComplete="name" required maxLength={100} />

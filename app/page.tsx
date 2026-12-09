@@ -1,6 +1,5 @@
 import Link from "next/link";
 import InquiryForm from "./inquiry-form";
-import { programs } from "./programs";
 
 export default function Home() {
   return (
@@ -8,7 +7,7 @@ export default function Home() {
       <header className="site-nav">
         <Link className="wordmark" href="/">Prado<span>made</span></Link>
         <nav className="home-nav" aria-label="Homepage">
-          <a className="nav-link" href="#programs">Programs</a>
+          <Link className="nav-link" href="/programs/">Programs</Link>
           <a className="nav-link" href="#custom-orders">Custom orders</a>
           <a className="nav-link" href="#projects">Projects</a>
         </nav>
@@ -21,7 +20,7 @@ export default function Home() {
           for someone special.
         </p>
         <div className="hero-actions">
-          <a className="primary-link" href="#programs">Explore programs</a>
+          <Link className="primary-link" href="/programs/">Explore programs</Link>
           <a className="primary-link secondary-link" href="#custom-orders">See custom orders</a>
         </div>
         <div className="orbit-mark" aria-hidden="true">
@@ -38,7 +37,7 @@ export default function Home() {
             <div><dt>Private events</dt><dd>Bring a making activity to a birthday, celebration, or get-together.</dd></div>
           </dl>
           <p className="program-minimum">Minimum booking: 15 seats.</p>
-          <a className="primary-link" href="#program-catalog">View available programs</a>
+          <Link className="primary-link" href="/programs/">View available programs</Link>
         </section>
 
         <section className="service-panel service-panel-custom" id="custom-orders" aria-labelledby="custom-orders-title">
@@ -52,29 +51,7 @@ export default function Home() {
         </section>
       </div>
 
-      <section className="program-catalog" id="program-catalog" aria-labelledby="catalog-title">
-        <div className="section-heading">
-          <h2 id="catalog-title">Available programs</h2>
-        </div>
-        <p className="catalog-intro">
-          Cultural workshops pair a presentation with a hands-on activity, with a presentation-only option for Embroidery of Mexico.
-          I provide all materials for hands-on programs and can adapt activities for children, teens, adults, families, and mixed-age groups.
-        </p>
-        <p className="program-minimum">Minimum booking: 15 seats.</p>
-        <ul className="program-grid">
-          {programs.map((program) => (
-            <li className="program-card" key={program.id}>
-              <h3>{program.name}</h3>
-              <p className="program-price">{program.price}</p>
-              <p>{program.description}</p>
-              {program.equipment && <p>{program.equipment}</p>}
-              <a className="text-link" href={`#inquiry-${program.id}`} aria-label={`Ask about ${program.name}`}>Inquire</a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <InquiryForm />
+      <InquiryForm type="custom" />
 
       <section className="projects" id="projects">
         <div className="section-heading">
