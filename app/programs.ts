@@ -70,6 +70,13 @@ export const programs = [
     description: "Choose a design or theme for your group. I’ll prepare an outlined artwork for each participant to paint.",
   },
   {
+    id: "maker-project-classes",
+    photo: { src: "/program-photos/maker-project-classes.webp", alt: "Five wooden stitch markers with engraved designs resting in a hand" },
+    name: "Maker Project Classes",
+    price: "Prices vary by project",
+    description: "Make stitch markers, beaded pens, or handmade cards, or use heat-transfer vinyl (HTV) to customize T-shirts, tote bags, and notebooks. Have another project in mind? Ask about options for your group.",
+  },
+  {
     id: "makerspace-on-wheels",
     name: "Makerspace on Wheels",
     price: "Pricing varies by project and equipment package",
