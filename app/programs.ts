@@ -26,13 +26,14 @@ export const programs = [
   },
   {
     id: "nicho",
+    photo: { src: "/program-photos/nicho.webp", alt: "Blue nicho decorated with colorful butterflies, flowers, and ladybugs around a small photograph" },
     name: "Nicho (Ofrenda Shrine) Workshop",
     price: "$18 per person",
     description: "Learn about nichos and their role in Mexican folk art. Create a miniature decorative shrine with paper, embellishments, and imagery that’s meaningful to you.",
   },
   {
     id: "lele-doll",
-    photo: { src: "/program-photos/lele-doll.webp", alt: "Handmade Lele doll with black yarn hair and a colorful floral dress" },
+    photo: { src: "/program-photos/lele-dolls.webp", alt: "Two handmade Lele dolls with black yarn hair and colorful woven dresses" },
     name: "Muñeca María (Lele Doll) Workshop",
     price: "$25 per person",
     description: "Discover the history and cultural significance of the traditional Otomí doll. Assemble and decorate your own Lele doll while learning about its origins and symbolism.",
@@ -52,6 +53,7 @@ export const programs = [
   },
   {
     id: "trompo",
+    photo: { src: "/program-photos/trompo.webp", alt: "A hand holds a yellow painted spinning top with a blue rim, green dots, and black figures" },
     name: "Trompo Workshop",
     price: "$20 per person",
     description: "Discover the history and cultural significance of the trompo, a traditional Mexican spinning top. Learn how to play and explore the toy’s place in Mexican culture.",
