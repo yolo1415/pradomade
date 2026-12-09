@@ -38,6 +38,7 @@ export default function Home() {
             <div><dt>Private events</dt><dd>Bring a making activity to a birthday, celebration, or get-together.</dd></div>
           </dl>
           <p className="program-minimum">Minimum booking: 15 seats.</p>
+          <p>For locations more than 25 miles from Waukegan, a $50 travel fee applies for each additional 20 miles beyond that distance.</p>
           <Link className="primary-link" href="/programs/">View available programs</Link>
         </section>
 
