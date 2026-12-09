@@ -7,7 +7,7 @@ export const programs = [
   },
   {
     id: "alebrije",
-    photo: { src: "/program-photos/alebrije.webp", alt: "Colorful painted alebrije with wings, antennae, and a green spotted tail" },
+    photo: { src: "/program-photos/alebrije-painted.webp", alt: "A painted alebrije with a spotted blue body, orange wings, and a curled purple tail" },
     name: "Alebrije Painting Workshop",
     price: "$18 per person",
     description: "Discover how alebrijes became one of Mexico’s most recognizable folk art traditions. Learn about the symbolism behind these imaginative creatures as you paint your own colorful alebrije.",
@@ -20,6 +20,7 @@ export const programs = [
   },
   {
     id: "sugar-skull",
+    photo: { src: "/program-photos/sugar-skull.webp", alt: "A decorated sugar skull on a white plate topped with colorful feathers" },
     name: "Sugar Skull Workshop",
     price: "$18 per person",
     description: "Learn about Día de los Muertos, the significance of ofrendas, and the symbolism of sugar skulls. Decorate a real sugar skull as you explore the traditions behind the celebration.",
