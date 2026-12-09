@@ -63,6 +63,12 @@ export const programs = [
     description: "Discover the history and cultural significance of the trompo, a traditional Mexican spinning top. Learn how to play and explore the toy’s place in Mexican culture.",
   },
   {
+    id: "tortilla-making",
+    name: "Tortilla Making Program",
+    price: "$18 per person",
+    description: "Explore tortilla-making traditions in Mexico and Guatemala. Watch a demonstration of how to make masa (corn dough) from masa harina, and discover recipes for tortillas and other dishes you can make with it. Take home Maseca masa harina and recipes to try at home.",
+  },
+  {
     id: "painting",
     photo: { src: "/program-photos/painting.webp", alt: "Canvas on a small easel with a painted fox, flowers, and an orange crescent moon" },
     name: "Painting Workshop",
